@@ -1,0 +1,15 @@
+{
+  "id": "exemplo-layout",
+  "marca": "CARROSSEL-INSTA • DEMO",
+  "formato": "passo-a-passo",
+  "legenda": "Demonstração técnica do modelo com título, imagem e explicação. Os dados são ilustrativos.",
+  "pauta": {
+    "por_que_compartilhar": "Para mostrar a alguém como funciona a composição de um slide.",
+    "notas": {"surpresa": 2, "publico": 3, "imagem": 4, "fonte": 1, "relevancia": 3}
+  },
+  "slides": [
+    {"titulo": "Um título que orienta", "imagem": "figura-1.png", "alt": "Três cartões coloridos formando uma sequência.", "texto": "O título fica sempre no topo. Em uma frase, ele diz ao leitor o que observar neste slide."},
+    {"titulo": "Uma imagem no centro", "imagem": "figura-2.png", "alt": "Gráfico de barras ilustrativo, sem dados reais.", "texto": "A imagem pode ser uma foto, um print, um gráfico ou um diagrama. Este gráfico mostra apenas como o espaço fica preenchido."},
+    {"titulo": "O texto explica a imagem", "imagem": "figura-3.png", "alt": "Três círculos ligados em sequência.", "texto": "O texto de baixo explica o que a imagem mostra. O próximo slide pode acrescentar outra ideia com o mesmo arranjo."}
+  ]
+}

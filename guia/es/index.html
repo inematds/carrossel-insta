@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carrossel Insta — convierte una idea en diapositivas que la explican</title>
+<meta name="description" content="Con Carrossel Insta puedes organizar una explicación en diapositivas con título, imagen y texto. Revisa la secuencia completa y usa el mismo material en redes sociales, en una clase o en tu sitio web.">
+<meta property="og:image" content="https://inematds.github.io/carrossel-insta/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/carrossel-insta/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/carrossel-insta/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/carrossel-insta/guia/es/">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c10;--surface:#14141b;--line:#292936;--ink:#f5f5f7;--muted:#b6b7c2;--blue:#38bdf8;--yellow:#facc15;--accent:#facc15;--button:#1a1206}
+:root.light{color-scheme:light;--bg:#f6f7f9;--surface:#fff;--line:#d9dde5;--ink:#1a1a22;--muted:#50515c;--blue:#0369a1;--accent:#854d0e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.12;letter-spacing:-.035em;margin:0}
+h2{font-size:clamp(1.8rem,4vw,2.65rem);margin:0 0 .8rem}
+h3{font-size:1.1rem;margin:0 0 .55rem}p{margin:0 0 .85rem}
+a{color:var(--accent);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
+button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.wrap{width:min(calc(100% - 40px),1120px);margin-inline:auto}
+nav{border-bottom:1px solid var(--line);font-size:.84rem}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:52px}
+nav a{text-decoration:none;font-weight:700;color:var(--muted)}
+nav .brand{display:flex;gap:.65rem;align-items:center}.brand a:first-child{color:var(--blue)}
+nav ul{display:flex;gap:1.15rem;list-style:none;margin:0;padding:0}
+.tools{display:flex;align-items:center;gap:.7rem}.tools a[aria-current]{color:var(--ink)}
+.theme{background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.2rem .55rem}
+.hero{display:grid;grid-template-columns:1.12fr .88fr;grid-template-areas:'text banner' 'actions photo';column-gap:3.2rem;row-gap:1.6rem;padding-block:50px 64px}
+.hero-text{grid-area:text}.hero-actions{grid-area:actions}
+.name{display:block;color:var(--blue);font-size:clamp(1.3rem,3.2vw,2.5rem);text-transform:uppercase;margin-bottom:.25rem}
+.tag{display:block;color:var(--accent);font:800 .8rem/1.45 Sora,sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.85rem}
+.headline{font-size:clamp(1.85rem,3.1vw,2.62rem);font-weight:800;line-height:1.08}.headline span{display:block}
+.headline em{color:var(--accent);font-style:normal}
+.lead{margin:1.15rem 0 0;max-width:52ch;color:var(--muted);font-size:1.06rem}
+figure{margin:0}.hero figure{align-self:start}.hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:15px}
+.banner{grid-area:banner}.photo{grid-area:photo}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-bottom:.95rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:.55rem .9rem;border-radius:9px;text-decoration:none;background:var(--yellow);color:var(--button);border:1px solid var(--yellow);font:700 .87rem Inter,sans-serif}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.facts{list-style:none;padding:0;margin:0;color:var(--muted);font-size:.93rem;display:grid;gap:.35rem}
+.facts li{padding-left:1.45em;position:relative}.facts li::before{content:'✓';color:var(--accent);font-weight:700;position:absolute;left:0}
+section{padding-block:55px;border-top:1px solid var(--line)}
+section p,.narrow{max-width:70ch}.intro{text-wrap:pretty;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.3rem}
+.cards article,.prompt{padding:1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.cards p{margin:0;color:var(--muted)}
+.demo-grid{display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);align-items:center;gap:2.5rem}
+.slide{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.demo-controls{display:flex;align-items:center;gap:.8rem;margin:1.15rem 0;flex-wrap:wrap}
+.flow{padding-left:1.4rem;max-width:70ch;color:var(--muted)}.flow li{padding-left:.4rem;margin-bottom:.85rem}li::marker{color:var(--accent);font-weight:bold}
+.prompt p{white-space:pre-wrap}footer{padding:2rem 0;border-top:1px solid var(--line)}
+@media(max-width:800px){nav ul{display:none}.hero{gap:1.25rem;padding-block:35px 42px}.cards{grid-template-columns:1fr}.demo-grid{gap:1.4rem}}
+@media(max-width:560px){.hero{grid-template-columns:1fr;grid-template-areas:'text' 'banner' 'actions' 'photo'}.hero .headline{font-size:clamp(1.75rem,7.7vw,2.55rem)}.demo-grid{grid-template-columns:1fr}.demo-grid figure{order:2}.wrap{width:min(calc(100% - 30px),1120px)}section{padding-block:38px}}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones"><div class="wrap">
+<div class="brand"><a href="https://inema.club">INEMA.CLUB</a><span aria-hidden="true">·</span><a href="https://inema.pro">PRO</a></div>
+<ul><li><a href="#modelo">Ejemplo</a></li><li><a href="#usos">Dónde usarlo</a></li><li><a href="#comecar">En la práctica</a></li><li><a href="#prova">Qué se probó</a></li></ul>
+<div class="tools" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a href="../es/" aria-current="page">ES</a><button class="theme" type="button" aria-label="Cambiar tema">◐</button></div>
+</div></nav>
+<header class="hero wrap">
+<div class="hero-text"><h1><span class="name">Carrossel Insta</span><span class="tag">Generador de carruseles</span><span class="headline">
+<span>Tienes una idea difícil de explicar.</span><span>Muestra una parte por diapositiva.</span><span><em>Reutiliza la misma secuencia.</em></span></span></h1><p class="lead">Con Carrossel Insta puedes organizar una explicación en diapositivas con título, imagen y texto. Revisa la secuencia completa y usa el mismo material en redes sociales, en una clase o en tu sitio web.</p></div>
+<figure class="banner"><img src="../assets/banner.jpg" alt="Carrossel Insta, generador de carruseles." width="1400" height="788"></figure>
+<div class="hero-actions"><div class="actions"><a class="btn" href="#comecar">Ver la instrucción y empezar ↓</a><a class="btn ghost" href="#modelo">Ver el ejemplo</a></div>
+<ul class="facts"><li>Kit abierto y gratuito. Puedes abrir la demostración aquí mismo, sin instalar nada.</li><li>Exporta imágenes en formato 4:5, un PDF y una página navegable.</li><li>Para usar el generador en tu computadora, necesitas Python y tus propias imágenes.</li></ul></div>
+<figure class="photo"><img src="../assets/hero.jpg" alt="Tres tarjetas de vidrio apiladas con gráficos abstractos en azul y amarillo." width="1400" height="788"></figure>
+</header>
+<main>
+<section id="resumo"><div class="wrap"><span class="tag">En una frase</span><p class="intro">Carrossel Insta es un generador que funciona en tu computadora y te ayuda a convertir una explicación en una secuencia visual. Tú preparas la idea, las imágenes y el texto. El generador crea la vista previa, registra la versión aprobada y organiza los archivos según dónde los quieras usar.</p></div></section>
+<!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+<section id="modelo"><div class="wrap demo-grid">
+<figure><img id="slide" class="slide" src="../assets/01.png" alt="Un título que orienta. El título le dice a quien lee en qué debe fijarse." width="1080" height="1350" loading="lazy" data-two="Una imagen en el centro. El gráfico de ejemplo muestra dónde va la imagen." data-three="El texto explica la imagen. La última diapositiva muestra cómo cerrar la secuencia."></figure>
+<div><h2>Explora un carrusel por dentro</h2><p class="intro">En todas las diapositivas, el título va encima de la imagen y la explicación queda debajo. Recorre las tres diapositivas de la demostración.</p>
+<div class="demo-controls"><button class="btn ghost" type="button" id="prev">← Anterior</button><strong id="position" role="status">1 / 3</strong><button class="btn ghost" type="button" id="next">Siguiente →</button></div>
+<a href="../assets/modelo.pdf">Descargar el PDF de la demostración</a></div>
+</div></section>
+<section id="usos"><div class="wrap"><h2>Dónde puedes reutilizar la misma secuencia</h2><div class="cards">
+<article><h3>Instagram y Facebook</h3><p>Presenta un tema con una imagen y una explicación en cada diapositiva. El kit ordena las imágenes para que armes un borrador en Metricool.</p></article><article><h3>LinkedIn y presentaciones</h3><p>Comparte una comparación, un caso de cliente o una guía paso a paso en un PDF de varias páginas.</p></article><article><h3>Sitios web, clases y soporte</h3><p>Usa la página navegable para enseñar cómo hacer una tarea, presentar productos o responder preguntas frecuentes.</p></article>
+</div></div></section>
+<section id="como"><div class="wrap"><h2>Del tema a los resultados</h2><ol class="flow"><li>Elige un tema que valga la pena compartir. Califica qué tan sorprendente es, cuánto le interesará al público, la imagen, las fuentes y la relevancia.</li><li>Arma la secuencia, abre la vista previa y aprueba la versión que revisaste. El kit prepara los archivos para un borrador en Metricool.</li><li>Revisa la publicación en Planner antes de programarla. Después de publicarla, guarda el enlace y anota los resultados a las 24 horas y a los 7 días.</li></ol></div></section>
+<section id="comecar"><div class="wrap"><h2>Pega esta instrucción en tu asistente de IA</h2><h3>Antes de empezar</h3><p class="intro">El generador funciona en tu computadora con Python, la biblioteca Pillow y las fuentes DejaVu. Usa tus propias imágenes. En esta versión, la programación y el registro de resultados se hacen de forma manual. Para usar Metricool, necesitas una cuenta con tus redes sociales ya conectadas.</p><div class="prompt narrow"><p id="pedido">Lee https://github.com/inematds/carrossel-insta y ejecuta la demostración del README. Después, pregúntame para quién es la explicación, qué debe entender esa persona al final y qué imágenes ya tengo. Arma una vista previa con el título arriba, la imagen en el centro y el texto abajo. Muéstrame las diapositivas y el texto de la publicación antes de exportar a Metricool.</p><button type="button" class="btn" data-copy="Instrucción copiada">Copiar la instrucción</button><span id="copy-status" role="status"></span></div></div></section>
+<section id="recursos"><div class="wrap"><h2>Guía, manual y kit</h2><div class="cards">
+<article><h3><a href="https://github.com/inematds/carrossel-insta/blob/main/README.md#roadmap">Hoja de ruta</a></h3><p>Consulta en el README los pasos para elegir temas, revisar el contenido, distribuirlo y dar seguimiento a los resultados.</p></article>
+<article><h3><a href="https://github.com/inematds/carrossel-insta/blob/main/PLAYBOOK.md">Manual</a></h3><p>Sigue los pasos de implementación y adapta el proceso a tu rutina.</p></article>
+<article><h3><a href="https://github.com/inematds/carrossel-insta">Kit funcional</a></h3><p>Explora el código, la plantilla editable y las pruebas locales.</p></article>
+</div></div></section>
+<section id="prova"><div class="wrap"><h2>Qué se verificó</h2><p class="intro">Cuatro pruebas locales cubren la demostración, la validación de las rutas de las imágenes, la aprobación por versión, el ZIP de Metricool y el registro de métricas. Las pruebas se ejecutan sin conectarse a las redes sociales.</p></div></section>
+</main>
+<footer><div class="wrap"><p>¿Cuál de tus explicaciones sería más fácil de entender en tres diapositivas?</p><a href="https://github.com/inematds/carrossel-insta">Ver el código</a></div></footer>
+<script>
+const slide = document.querySelector('#slide');
+const images = ['01.png','02.png','03.png'];
+const descriptions = [slide.alt, slide.dataset.two, slide.dataset.three];
+const base = slide.getAttribute('src').slice(0,-6);
+let index = 0;
+function step(delta) {
+  index = (index + delta + images.length) % images.length;
+  slide.src = base + images[index];
+  slide.alt = descriptions[index];
+  document.querySelector('#position').textContent = (index+1) + ' / ' + images.length;
+}
+document.querySelector('#prev').onclick = () => step(-1);
+document.querySelector('#next').onclick = () => step(1);
+const root = document.documentElement;
+try { root.classList.toggle('light',localStorage.getItem('carrossel-theme')==='light'); } catch {}
+document.querySelector('.theme').onclick = () => {
+  const light = root.classList.toggle('light');
+  try { localStorage.setItem('carrossel-theme',light?'light':'dark'); } catch {}
+};
+document.querySelector('[data-copy]').onclick = async (event) => {
+  const pedido = document.querySelector('#pedido');
+  const copied = event.currentTarget.dataset.copy;
+  try {
+    await navigator.clipboard.writeText(pedido.textContent);
+    document.querySelector('#copy-status').textContent = ' ' + copied;
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(pedido);
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+  }
+};
+</script>
+</body>
+</html>

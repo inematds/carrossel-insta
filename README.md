@@ -1,0 +1,60 @@
+# carrossel-insta
+
+[![Carrossel Insta](guia/assets/banner.jpg)](https://inematds.github.io/carrossel-insta/guia/)
+
+[Guia](https://inematds.github.io/carrossel-insta/guia/) · [English](README.en.md) · [Español](README.es.md) · [Playbook](PLAYBOOK.md)
+
+## O que é
+
+Motor independente para estruturar, revisar e exportar carrosséis. Cada slide tem título no topo, imagem no centro e explicação abaixo. A mesma sequência sai em PNG 4:5 para redes, PDF para compartilhar e HTML para sites ou aulas. O motor trabalha localmente com as imagens que você fornece. O Metricool recebe um pacote de rascunho que você importa no Planner.
+
+## Instalação técnica
+
+Python 3.10+, Pillow e DejaVu Sans/DejaVu Sans Bold no sistema. No Debian ou Ubuntu, as fontes vêm de `fonts-dejavu-core`. Em outros sistemas, instale as fontes DejaVu e confira que Pillow as encontra pelo nome.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python motor.py montar exemplos/roteiro.json saida/demo --demonstracao
+```
+
+Abra `saida/demo/previa.jpg` para revisar a sequência, `saida/demo/index.html` para navegar pelos slides e `saida/demo/carrossel.pdf` para ver o documento. O exemplo é fictício e não pode ser exportado para publicação.
+
+## O processo, do início ao fim
+
+| Passo | Comando / entrada | Quem |
+|---|---|---|
+| Escolher | Copie `exemplos/roteiro.json` e as imagens para uma pasta sua. Preencha a pauta, o motivo de compartilhamento, a legenda e as fontes. `python motor.py avaliar ROTEIRO` soma as notas de 1 a 5. | Editor ou agente pela assinatura |
+| Montar | `python motor.py montar ROTEIRO SAIDA` monta de 2 a 10 slides quando a pauta soma 19/25 ou mais e relevância é pelo menos 3/5. | Motor |
+| Revisar | Abra a prévia e leia a legenda. `python motor.py aprovar SAIDA --responsavel NOME` registra a versão. Para mudanças, monte em outra pasta e aprove a nova versão. | Editor |
+| Exportar | `python motor.py metricool SAIDA entrega.zip --conta MARCA --rede instagram` gera PNGs ordenados, legenda sem URLs e manifesto de rascunho. Extraia o ZIP e abra um rascunho no Planner da marca indicada. | Motor e editor |
+| Registrar | `python motor.py registrar SAIDA --link URL --banco historico.sqlite` guarda o link do post ao vivo. Acrescente `--rede` para outro destino. | Editor |
+| Aprender | `python motor.py medir ID 24h 1000 30 22 --banco historico.sqlite` recebe alcance, compartilhamentos e salvamentos nessa ordem. Repita para `7d`, e rode `python motor.py resumo --banco historico.sqlite` para comparar formatos por rede e janela. | Editor e motor |
+
+O ZIP **não é um formato de importação automática do Metricool**. Abra-o e use a ordem do manifesto no Planner. O motor associa a publicação a um ID por rede no histórico, com reexecução idempotente para o mesmo link e versão. Os dados nos comandos de exemplo são ilustrativos.
+
+No HTML, leve também a pasta `visual/` para a hospedagem. O PDF é um documento vertical paginado. Confira o destino antes de publicar e adapte a proporção quando o canal exigir. O seletor de formato qualifica o roteiro e as métricas. O layout solicitado é compartilhado entre todos os formatos.
+
+## Onde usar
+
+- Instagram, Facebook ou TikTok, conforme o suporte a fotos da conta no Planner.
+- LinkedIn como documento PDF para ensinar um processo ou resumir um caso.
+- Site ou central de ajuda como sequência HTML.
+- Aula, oficina ou onboarding como material de apoio em PDF ou HTML.
+- Catálogo ou comparação de produtos com uma imagem e uma explicação por item.
+
+## Verificar
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+O teste usa arquivos locais e URLs reservadas para exemplo. Ele cobre as saídas, a trava de demonstração, a aprovação, o pacote, a invalidação após alteração e o histórico. A etapa externa é feita no Planner pelo operador.
+
+## Roadmap
+
+1. Pauta e revisão verificáveis, com fonte e decisão de produzir.
+2. Pacote de rascunho Metricool e reaproveitamento do mesmo roteiro em PDF e HTML.
+3. Histórico de resultados, para testar uma hipótese editorial por rodada.
+4. Para quem precisar de agendamento integrado, implemente um adaptador somente depois de validar marca, mídia, status e deduplicação em uma conta de teste. Comece pelo [playbook](PLAYBOOK.md).

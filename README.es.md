@@ -1,0 +1,60 @@
+# carrossel-insta
+
+[![Carrossel Insta](guia/assets/banner.jpg)](https://inematds.github.io/carrossel-insta/guia/es/)
+
+[Guía](https://inematds.github.io/carrossel-insta/guia/es/) · [English](README.en.md) · [Español](README.es.md) · [Playbook](PLAYBOOK.md)
+
+## Qué es
+
+Un motor independiente para estructurar, revisar y exportar carruseles. Cada diapositiva tiene un título arriba, una imagen en el centro y una explicación debajo. La misma secuencia se exporta como imágenes PNG en formato 4:5 para redes sociales, como PDF para compartir y como HTML para sitios web o clases. El motor funciona de forma local con las imágenes que le das. Prepara un paquete de borrador que puedes llevar al Planner de Metricool.
+
+## Instalación técnica
+
+Instala Python 3.10 o superior, Pillow y las fuentes DejaVu Sans y DejaVu Sans Bold. En Debian o Ubuntu, las fuentes vienen en el paquete `fonts-dejavu-core`. En otros sistemas, instala las fuentes DejaVu y verifica que Pillow pueda encontrarlas por nombre.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python motor.py montar exemplos/roteiro.json saida/demo --demonstracao
+```
+
+Abre `saida/demo/previa.jpg` para revisar la secuencia, `saida/demo/index.html` para navegar por las diapositivas y `saida/demo/carrossel.pdf` para ver el documento. El ejemplo es ficticio y no se puede exportar para su publicación.
+
+## El proceso de principio a fin
+
+| Paso | Comando / entrada | Quién |
+|---|---|---|
+| Elegir | Copia `exemplos/roteiro.json` y las imágenes a una carpeta propia. Indica el tema, por qué la gente lo compartiría, el texto de la publicación y las fuentes. `python motor.py avaliar ROTEIRO` suma las calificaciones en una escala del 1 al 5. | Editor o agente mediante una suscripción |
+| Armar | `python motor.py montar ROTEIRO SAIDA` arma de 2 a 10 diapositivas cuando el tema obtiene al menos 19/25 en total y 3/5 en relevancia. | Motor |
+| Revisar | Abre la vista previa y lee el texto de la publicación. `python motor.py aprovar SAIDA --responsavel NOME` registra la versión. Si haces cambios, arma el carrusel en otra carpeta y aprueba la nueva versión. | Editor |
+| Exportar | `python motor.py metricool SAIDA entrega.zip --conta MARCA --rede instagram` genera los PNG ordenados, el texto de la publicación sin URL y un manifiesto del borrador. Extrae el ZIP y abre un borrador en el Planner de la marca indicada. | Motor y editor |
+| Registrar | `python motor.py registrar SAIDA --link URL --banco historico.sqlite` guarda el enlace de la publicación una vez que está en línea. Agrega `--rede` para otro destino. | Editor |
+| Aprender | `python motor.py medir ID 24h 1000 30 22 --banco historico.sqlite` recibe el alcance, la cantidad de veces que se compartió y la cantidad de veces que se guardó, en ese orden. Repite el comando para `7d` y ejecuta `python motor.py resumo --banco historico.sqlite` para comparar formatos por red social y período. | Editor y motor |
+
+El ZIP **no es un formato de importación automática de Metricool**. Ábrelo y sigue el orden del manifiesto en el Planner. El motor vincula la publicación con un ID por red social en el historial. Si vuelves a ejecutar el comando con el mismo enlace y la misma versión, el registro queda igual. Los datos de los comandos de ejemplo son ilustrativos.
+
+Al alojar el HTML, sube también la carpeta `visual/`. El PDF es un documento paginado con orientación vertical. Verifica el destino antes de publicar y ajusta la relación de aspecto si el canal lo requiere. El selector de formato califica el guion y sus métricas. Todos los formatos comparten el diseño solicitado.
+
+## Dónde usarlo
+
+- Instagram, Facebook o TikTok, según si la cuenta admite publicaciones con fotos en el Planner.
+- LinkedIn, como documento PDF para enseñar un proceso o resumir un caso.
+- Un sitio web o centro de ayuda, como secuencia en HTML.
+- Una clase, un taller o una sesión de inducción, como material de apoyo en PDF o HTML.
+- Un catálogo o una comparación de productos, con una imagen y una explicación por artículo.
+
+## Verificación
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+La prueba usa archivos locales y URL reservadas para ejemplos. Cubre los archivos generados, el bloqueo de la exportación del ejemplo para publicación, la aprobación, el paquete, la invalidación después de un cambio y el historial. El operador realiza el paso externo en el Planner.
+
+## Hoja de ruta
+
+1. Propuesta de tema y revisión verificables, con una fuente y una decisión sobre si producir el carrusel.
+2. Paquete de borrador para Metricool y reutilización del mismo guion en PDF y HTML.
+3. Historial de resultados para probar una hipótesis editorial por ronda.
+4. Si necesitas programación integrada, implementa un adaptador solo después de validar la marca, los archivos multimedia, el estado y la deduplicación en una cuenta de prueba. Empieza por el [playbook](PLAYBOOK.md).
