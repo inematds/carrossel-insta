@@ -1,12 +1,21 @@
 # carrossel-insta
 
-[![Carrossel Insta](guia/assets/banner.jpg)](https://inematds.github.io/carrossel-insta/guia/es/)
+[![Carrossel Insta](guia/assets/banner-es.jpg)](https://inematds.github.io/carrossel-insta/guia/es/)
 
 [Guía](https://inematds.github.io/carrossel-insta/guia/es/) · [English](README.en.md) · [Español](README.es.md) · [Playbook](PLAYBOOK.md)
 
 ## Qué es
 
-Un motor independiente para estructurar, revisar y exportar carruseles. Cada diapositiva tiene un título arriba, una imagen en el centro y una explicación debajo. La misma secuencia se exporta como imágenes PNG en formato 4:5 para redes sociales, como PDF para compartir y como HTML para sitios web o clases. El motor funciona de forma local con las imágenes que le das. Prepara un paquete de borrador que puedes llevar al Planner de Metricool.
+**Quieres explicar una idea difícil y mantener la atención hasta el final.** Carrossel Insta es un kit gratuito que funciona en tu computadora y te ayuda con cuatro cosas:
+
+- **el tema**: lo calificas con cinco puntajes y el kit te dice si vale la pena armar el carrusel;
+- **las diapositivas**: de 2 a 10, siempre con título arriba, imagen en el centro y texto abajo;
+- **la entrega**: imágenes para las redes, un PDF y una página para tu sitio, con la misma secuencia;
+- **el resultado**: anotas las cifras de la publicación a las 24 horas y a los 7 días y las comparas.
+
+Las imágenes y el texto son tuyos. El kit arma el carrusel, guarda la versión aprobada y organiza los archivos. Tú publicas.
+
+🎬 Video: en producción; entra en la [guía](https://inematds.github.io/carrossel-insta/guia/es/#video) cuando se publique.
 
 ## Instalación técnica
 

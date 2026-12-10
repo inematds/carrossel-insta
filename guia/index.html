@@ -1,130 +1,656 @@
-<!doctype html>
+<!DOCTYPE html>
+<!--
+  Guia (PT) do kit "Carrossel Insta". Versões: en/ e es/. Padrão v2 (modelo: inematds/confere-link/guia/).
+  Fatos: README, PLAYBOOK, motor.py e tests/ do kit (4 testes passando em 09/12/2026, Python 3.12, Linux).
+-->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carrossel Insta — transforme uma ideia em slides que explicam</title>
-<meta name="description" content="Com o Carrossel Insta você organiza uma explicação em slides com título, imagem e texto. Revise a sequência inteira e use o mesmo material nas redes, numa aula ou no seu site.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrossel Insta — Seu post longo cansa: mostre uma parte por slide</title>
+<meta name="description" content="Kit grátis do INEMA. Seu post longo cansa quem lê? O Carrossel Insta põe a explicação em slides com título, imagem e texto e entrega a mesma sequência em imagens para as redes, em PDF e numa página para o seu site.">
+<meta property="og:title" content="Carrossel Insta — seu post longo cansa: mostre uma parte por slide">
+<meta property="og:description" content="Mostre uma parte por slide e use a mesma sequência nas redes, no PDF e no site. Kit grátis no inema.club, direto na internet.">
 <meta property="og:image" content="https://inematds.github.io/carrossel-insta/guia/assets/banner.jpg">
 <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/carrossel-insta/guia/">
 <link rel="alternate" hreflang="en" href="https://inematds.github.io/carrossel-insta/guia/en/">
 <link rel="alternate" hreflang="es" href="https://inematds.github.io/carrossel-insta/guia/es/">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0c10;--surface:#14141b;--line:#292936;--ink:#f5f5f7;--muted:#b6b7c2;--blue:#38bdf8;--yellow:#facc15;--accent:#facc15;--button:#1a1206}
-:root.light{color-scheme:light;--bg:#f6f7f9;--surface:#fff;--line:#d9dde5;--ink:#1a1a22;--muted:#50515c;--blue:#0369a1;--accent:#854d0e}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif}
-h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.12;letter-spacing:-.035em;margin:0}
-h2{font-size:clamp(1.8rem,4vw,2.65rem);margin:0 0 .8rem}
-h3{font-size:1.1rem;margin:0 0 .55rem}p{margin:0 0 .85rem}
-a{color:var(--accent);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
-button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-.wrap{width:min(calc(100% - 40px),1120px);margin-inline:auto}
-nav{border-bottom:1px solid var(--line);font-size:.84rem}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:52px}
-nav a{text-decoration:none;font-weight:700;color:var(--muted)}
-nav .brand{display:flex;gap:.65rem;align-items:center}.brand a:first-child{color:var(--blue)}
-nav ul{display:flex;gap:1.15rem;list-style:none;margin:0;padding:0}
-.tools{display:flex;align-items:center;gap:.7rem}.tools a[aria-current]{color:var(--ink)}
-.theme{background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.2rem .55rem}
-.hero{display:grid;grid-template-columns:1.12fr .88fr;grid-template-areas:'text banner' 'actions photo';column-gap:3.2rem;row-gap:1.6rem;padding-block:50px 64px}
-.hero-text{grid-area:text}.hero-actions{grid-area:actions}
-.name{display:block;color:var(--blue);font-size:clamp(1.3rem,3.2vw,2.5rem);text-transform:uppercase;margin-bottom:.25rem}
-.tag{display:block;color:var(--accent);font:800 .8rem/1.45 Sora,sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.85rem}
-.headline{font-size:clamp(1.85rem,3.1vw,2.62rem);font-weight:800;line-height:1.08}.headline span{display:block}
-.headline em{color:var(--accent);font-style:normal}
-.lead{margin:1.15rem 0 0;max-width:52ch;color:var(--muted);font-size:1.06rem}
-figure{margin:0}.hero figure{align-self:start}.hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:15px}
-.banner{grid-area:banner}.photo{grid-area:photo}
-.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-bottom:.95rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:.55rem .9rem;border-radius:9px;text-decoration:none;background:var(--yellow);color:var(--button);border:1px solid var(--yellow);font:700 .87rem Inter,sans-serif}
-.btn.ghost{border-color:var(--line);color:var(--ink);background:var(--surface)}
-.facts{list-style:none;padding:0;margin:0;color:var(--muted);font-size:.93rem;display:grid;gap:.35rem}
-.facts li{padding-left:1.45em;position:relative}.facts li::before{content:'✓';color:var(--accent);font-weight:700;position:absolute;left:0}
-section{padding-block:55px;border-top:1px solid var(--line)}
-section p,.narrow{max-width:70ch}.intro{text-wrap:pretty;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.3rem}
-.cards article,.prompt{padding:1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.cards p{margin:0;color:var(--muted)}
-.demo-grid{display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);align-items:center;gap:2.5rem}
-.slide{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
-.demo-controls{display:flex;align-items:center;gap:.8rem;margin:1.15rem 0;flex-wrap:wrap}
-.flow{padding-left:1.4rem;max-width:70ch;color:var(--muted)}.flow li{padding-left:.4rem;margin-bottom:.85rem}li::marker{color:var(--accent);font-weight:bold}
-.prompt p{white-space:pre-wrap}footer{padding:2rem 0;border-top:1px solid var(--line)}
-@media(max-width:800px){nav ul{display:none}.hero{gap:1.25rem;padding-block:35px 42px}.cards{grid-template-columns:1fr}.demo-grid{gap:1.4rem}}
-@media(max-width:560px){.hero{grid-template-columns:1fr;grid-template-areas:'text' 'banner' 'actions' 'photo'}.hero .headline{font-size:clamp(1.75rem,7.7vw,2.55rem)}.demo-grid{grid-template-columns:1fr}.demo-grid figure{order:2}.wrap{width:min(calc(100% - 30px),1120px)}section{padding-block:38px}}
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .hero .f1 figcaption{padding:10px 14px;font-size:.92rem;color:var(--mut);background:var(--card);border-top:1px solid var(--line)}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* o modelo: slides do exemplo */
+  .demo{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:40px;align-items:start;margin-top:30px}
+  .demo figure{margin:0}
+  .slide{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+  .demo-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+  .demo-ctl .btn{min-height:44px;padding:.5em 1em}
+  .demo-txt{display:flex;flex-direction:column;gap:14px}
+  .partes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .partes li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+  .partes b{display:block;font-family:Sora,sans-serif}
+  .partes .nn{width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+
+  /* formatos */
+  .formatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .formato{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .formato .ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--dash);display:grid;place-items:center;color:var(--amb-t)}
+  .formato .ic svg{width:22px;height:22px}
+  .formato h3{font-size:1.2rem;font-weight:800}
+  .formato p{color:var(--mut);font-size:.97rem}
+  .formato .bom{color:var(--txt);font-weight:600}
+  .tabela-wrap{overflow-x:auto;margin-top:40px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeo */
+  .em-producao{margin-top:22px;max-width:40em}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos,.formatos{grid-template-columns:1fr}
+    .demo{grid-template-columns:1fr;gap:24px}
+    .demo figure{max-width:380px}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
 </style>
 </head>
 <body>
-<nav aria-label="Seções"><div class="wrap">
-<div class="brand"><a href="https://inema.club">INEMA.CLUB</a><span aria-hidden="true">·</span><a href="https://inema.pro">PRO</a></div>
-<ul><li><a href="#modelo">Modelo</a></li><li><a href="#usos">Onde usar</a></li><li><a href="#comecar">Na prática</a></li><li><a href="#prova">Medido</a></li></ul>
-<div class="tools" aria-label="Idioma"><a href="./" aria-current="page">PT</a><a href="en/">EN</a><a href="es/">ES</a><button class="theme" type="button" aria-label="Mudar tema">◐</button></div>
-</div></nav>
-<header class="hero wrap">
-<div class="hero-text"><h1><span class="name">Carrossel Insta</span><span class="tag">Motor de carrosséis</span><span class="headline">
-<span>Você tem uma ideia difícil de explicar.</span><span>Mostre uma parte por slide.</span><span><em>Reaproveite a sequência.</em></span></span></h1><p class="lead">Com o Carrossel Insta você organiza uma explicação em slides com título, imagem e texto. Revise a sequência inteira e use o mesmo material nas redes, numa aula ou no seu site.</p></div>
-<figure class="banner"><img src="assets/banner.jpg" alt="Carrossel Insta, motor de carrosséis." width="1400" height="788"></figure>
-<div class="hero-actions"><div class="actions"><a class="btn" href="#comecar">Ver o pedido e começar ↓</a><a class="btn ghost" href="#modelo">Ver o modelo</a></div>
-<ul class="facts"><li>Kit aberto e gratuito. A demonstração abre aqui, sem instalação.</li><li>Exporta imagens 4:5, PDF e uma página navegável.</li><li>Para usar o motor no seu computador, você precisa de Python e das suas imagens.</li></ul></div>
-<figure class="photo"><img src="assets/hero.jpg" alt="Três cartões de vidro empilhados com gráficos abstratos em azul e amarelo." width="1400" height="788"></figure>
-</header>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎞️ Carrossel Insta</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções">
+    <a href="#modelo">O modelo</a><a href="#formatos">Formatos</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a class="on" href="./" aria-current="true">PT</a>
+    <a href="en/">EN</a>
+    <a href="es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="nm">Carrossel Insta</span> <span class="esp">Sua explicação em slides</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">Seu post longo cansa.</span> <span class="l">Mostre uma parte por vez.</span> <span class="l"><em>O Carrossel Insta monta.</em></span></span>
+    </h1>
+    <p class="lead">Texto longo num post só cansa, e quem lê desiste no meio. O Carrossel Insta põe a sua explicação em slides com título no topo, imagem no meio e texto embaixo, e entrega a mesma sequência em imagens para as redes, em PDF e numa página para o seu site.</p>
+  </div>
+  <figure class="f2"><img src="assets/banner.jpg" alt="Carrossel Insta: slides com título, imagem e texto" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copiar o pedido e começar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#modelo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M8 11h8v5H8z"/></svg>Ver o exemplo</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e aberto. O exemplo abre aqui, sem instalar nada.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Roda no seu computador, com as suas imagens. Não publica nada sozinho.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>4 de 4 testes do kit passando em 09/12/2026.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="assets/hero.jpg" alt="Três slides verticais em leque, cada um com uma imagem e linhas de texto" width="1400" height="788"><figcaption>Título no topo, imagem no meio, texto embaixo. <a href="#modelo">Veja os 3 slides do exemplo.</a></figcaption></figure>
+</div></header>
+
 <main>
-<section id="resumo"><div class="wrap"><span class="tag">Em uma frase</span><p class="intro">Carrossel Insta é um motor local para quem precisa transformar uma explicação em uma sequência visual. Você prepara a ideia, as imagens e o texto. O motor monta a prévia, registra a versão aprovada e organiza os arquivos para o destino escolhido.</p></div></section>
-<!-- VIDEO: entra o explicavideo do projeto quando publicado -->
-<section id="modelo"><div class="wrap demo-grid">
-<figure><img id="slide" class="slide" src="assets/01.png" alt="Um título que orienta. O título diz ao leitor o que observar." width="1080" height="1350" loading="lazy" data-two="Uma imagem no centro. O gráfico ilustrativo mostra o espaço para o visual." data-three="O texto explica a imagem. O último slide mostra como fechar a sequência."></figure>
-<div><h2>Abra um carrossel por dentro</h2><p class="intro">Em todos os slides, o título vem acima da imagem e a explicação fica abaixo. Navegue pelos três slides da demonstração.</p>
-<div class="demo-controls"><button class="btn ghost" type="button" id="prev">← Anterior</button><strong id="position" role="status">1 / 3</strong><button class="btn ghost" type="button" id="next">Próximo →</button></div>
-<a href="assets/modelo.pdf">Baixar o PDF da demonstração</a></div>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">Em uma frase</p>
+  <p class="frase"><strong>Você quer explicar uma ideia difícil sem perder quem lê no meio do caminho.</strong> O Carrossel Insta é um kit gratuito que roda no seu computador e cuida de quatro coisas:</p>
+  <ul class="tres-j">
+    <li><b>a pauta</b>: você dá cinco notas ao assunto e ele diz se vale montar;</li>
+    <li><b>os slides</b>: de 2 a 10, sempre com título no topo, imagem no meio e texto embaixo;</li>
+    <li><b>a entrega</b>: imagens para as redes, um PDF e uma página para o site, com a mesma sequência;</li>
+    <li><b>o resultado</b>: você anota os números do post em 24 horas e em 7 dias e compara.</li>
+  </ul>
+  <p class="mut">As imagens e o texto são seus. O kit monta, guarda a versão aprovada e organiza os arquivos; quem publica é você.</p>
+
+  <h2 style="margin-top:44px">O que é um carrossel</h2>
+  <p class="sub">É um post com várias imagens que a pessoa passa para o lado, uma de cada vez. Cada imagem é um slide. Em vez de um texto longo, a explicação chega em partes: uma ideia por slide.</p>
+  <p class="analogia"><b>Como no dia a dia:</b> o professor que escreve tudo no quadro de uma vez perde a turma. O que mostra um passo, espera, e mostra o seguinte, leva todo mundo até o fim.</p>
+</div></div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quem</p>
+  <h2>É para você se…</h2>
+  <div class="publicos">
+    <article class="pub"><img class="quem-img" src="assets/quem-redes.jpg" alt="Dona de loja mostra no celular um post em carrossel pronto" loading="lazy" width="760" height="507">
+      <h3>Você cuida das redes de um negócio</h3>
+      <p>Você quer explicar um produto, um passo a passo ou uma novidade sem um textão que ninguém lê até o fim.</p>
+      <p class="usa">Usa: <b>a pauta</b>, <b>os slides</b> e <b>o rascunho para o Metricool</b></p></article>
+    <article class="pub"><img class="quem-img" src="assets/quem-aula.jpg" alt="Professor aponta para um slide com título, imagem e texto numa sala de treinamento" loading="lazy" width="760" height="507">
+      <h3>Você ensina alguma coisa</h3>
+      <p>Aula, oficina, treinamento de equipe nova. Você quer um material de apoio que mostre uma parte de cada vez.</p>
+      <p class="usa">Usa: <b>o PDF</b> e <b>a página</b></p></article>
+    <article class="pub"><img class="quem-img" src="assets/quem-site.jpg" alt="Responsável pelo atendimento diante de um monitor com uma sequência de cartões numa página" loading="lazy" width="760" height="507">
+      <h3>Você tem site, catálogo ou central de ajuda</h3>
+      <p>Você quer responder uma pergunta frequente ou apresentar produtos com uma imagem e uma explicação por item.</p>
+      <p class="usa">Usa: <b>a página</b> e <b>o PDF</b></p></article>
+  </div>
 </div></section>
-<section id="usos"><div class="wrap"><h2>Onde a mesma sequência serve</h2><div class="cards">
-<article><h3>Instagram e Facebook</h3><p>Uma pauta com visual e uma explicação por tela. O kit prepara as imagens em ordem para você montar um rascunho no Metricool.</p></article><article><h3>LinkedIn e apresentações</h3><p>Entregue uma comparação, um caso de cliente ou um passo a passo em um PDF paginado.</p></article><article><h3>Sites, aulas e suporte</h3><p>Use a página navegável para ensinar uma tarefa, apresentar produtos ou responder perguntas frequentes.</p></article>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="assets/banner-grade.jpg" alt="Carrossel Insta: vale a pena, monte os slides, revise e aprove, redes, PDF e site, rascunho no Metricool, anote o resultado" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">Como funciona</p>
+  <h2>Da ideia ao resultado, em 6 passos</h2>
+  <p class="sub">Você decide e confere. O programa monta e organiza. A sua IA pode fazer a parte do programa por você.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Você escolhe a pauta e dá as notas</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Escreve o assunto, por que alguém mandaria o carrossel para outra pessoa, a legenda e as fontes. Depois dá uma nota de 1 a 5 para surpresa, interesse do público, imagem, fonte e relevância.</p></div>
+      <div class="quem"><span class="tag prog">O programa</span><p>Soma as notas. Só segue com 19 de 25 ou mais, e com relevância 3 ou mais.</p></div>
+      <p class="porque"><span>Por quê</span>Montar dá trabalho. A trava evita gastar horas num assunto fraco.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>O programa monta os slides</h3></header>
+      <div class="quem"><span class="tag prog">O programa</span><p>Monta de 2 a 10 slides com o mesmo arranjo e uma prévia com todos lado a lado, para você ver a sequência inteira numa imagem só.</p></div>
+      <p class="porque"><span>Por quê</span>O arranjo fixo deixa você pensar só no que dizer.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>Você revisa e aprova</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Olha a prévia, lê a legenda e aprova com o seu nome. Quer mudar? Monta de novo em outra pasta e aprova a versão nova.</p></div>
+      <p class="porque"><span>Por quê</span>O que vai ao ar é sempre o que alguém conferiu.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>O programa prepara a entrega</h3></header>
+      <div class="quem"><span class="tag prog">O programa</span><p>Para as redes, junta as imagens na ordem, a legenda sem endereços de site e a indicação da conta e da rede num pacote de rascunho.</p></div>
+      <div class="quem"><span class="tag">Você</span><p>Abre o pacote e monta o rascunho no Planner, o calendário de posts do Metricool, uma ferramenta de agendar publicações. Confere e agenda.</p></div>
+      <p class="porque"><span>Por quê</span>Agendar fica com você: nada sai sem a sua mão.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">5</span><h3>Você registra o post</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Quando o post estiver no ar, guarda o link dele no histórico do kit, que fica no seu computador.</p></div>
+      <p class="porque"><span>Por quê</span>Cada resultado fica ligado à versão que foi publicada.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">6</span><h3>Você anota os números e compara</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Depois de 24 horas e de 7 dias, anota o alcance, os compartilhamentos e os salvamentos.</p></div>
+      <div class="quem"><span class="tag prog">O programa</span><p>Faz o resumo: compara os formatos por rede e por janela de tempo.</p></div>
+      <p class="porque"><span>Por quê</span>Você descobre o que funciona com o seu público e muda uma coisa por rodada.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== O MODELO ========== -->
+<section id="modelo"><div class="wrap">
+  <p class="kicker">O modelo</p>
+  <h2>Abra um carrossel por dentro</h2>
+  <p class="sub">Todo slide tem as mesmas três partes. Passe pelos 3 slides do exemplo.</p>
+  <div class="demo">
+    <figure><img id="slide" class="slide" src="assets/01.png" alt="Slide 1: Um título que orienta. O título diz ao leitor o que observar." width="1080" height="1350" loading="lazy" data-two="Slide 2: Uma imagem no centro. Um gráfico ilustrativo ocupa o espaço da imagem." data-three="Slide 3: O texto explica a imagem. O próximo slide pode acrescentar outra ideia com o mesmo arranjo."></figure>
+    <div class="demo-txt">
+      <div class="demo-ctl"><button class="btn ghost" type="button" id="prev">← Anterior</button><strong id="position" role="status">1 / 3</strong><button class="btn ghost" type="button" id="next">Próximo →</button></div>
+      <ul class="partes">
+        <li><span class="nn">1</span><div><b>O título no topo</b><span class="mut">Uma frase que diz o que observar neste slide.</span></div></li>
+        <li><span class="nn">2</span><div><b>A imagem no meio</b><span class="mut">Foto, print, gráfico ou diagrama. A imagem é sua.</span></div></li>
+        <li><span class="nn">3</span><div><b>O texto embaixo</b><span class="mut">Explica o que a imagem mostra, em poucas linhas.</span></div></li>
+      </ul>
+      <p class="mut">Os dados do exemplo são ilustrativos, e o kit não deixa enviar o exemplo para publicação. <a href="assets/modelo.pdf">Baixe o PDF do exemplo.</a></p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== OS 3 FORMATOS ========== -->
+<section id="formatos"><div class="wrap">
+  <p class="kicker">Os 3 formatos</p>
+  <h2>A mesma sequência sai em 3 formatos</h2>
+  <p class="sub">Você monta uma vez. O kit entrega os três ao mesmo tempo, com os mesmos slides na mesma ordem.</p>
+  <div class="formatos">
+    <article class="formato">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+      <h3>Imagens para as redes</h3>
+      <p class="bom">Um slide por imagem, no formato vertical 4:5.</p>
+      <p>É o formato de carrossel do Instagram. O pacote de rascunho leva as imagens na ordem para você montar o post no Metricool.</p>
+    </article>
+    <article class="formato">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+      <h3>PDF</h3>
+      <p class="bom">Um documento com uma página por slide.</p>
+      <p>Bom para mandar por mensagem, postar no LinkedIn como documento ou usar numa aula.</p>
+    </article>
+    <article class="formato">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg></span>
+      <h3>Página para o site</h3>
+      <p class="bom">Os slides numa página que se passa para o lado.</p>
+      <p>Bom para central de ajuda, catálogo ou para ensinar uma tarefa no seu site.</p>
+    </article>
+  </div>
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th>Onde</th><th>Formato</th><th>Para quê</th></tr></thead>
+    <tbody>
+      <tr><th>Instagram, Facebook, TikTok</th><td>imagens 4:5</td><td>uma pauta com visual e uma explicação por tela (TikTok e Facebook conforme a conta aceite fotos no Planner)</td></tr>
+      <tr><th>LinkedIn</th><td>PDF</td><td>ensinar um processo ou resumir um caso de cliente</td></tr>
+      <tr><th>Site ou central de ajuda</th><td>página</td><td>responder uma pergunta frequente ou ensinar uma tarefa</td></tr>
+      <tr><th>Aula, oficina, equipe nova</th><td>PDF ou página</td><td>material de apoio, uma parte de cada vez</td></tr>
+      <tr><th>Catálogo de produtos</th><td>os três</td><td>uma imagem e uma explicação por item, ou uma comparação</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Questões importantes</p>
+  <h2>Três perguntas antes de começar</h2>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>1</span>O kit publica sozinho no Instagram?</h3>
+  <p class="sub">Não. Ele prepara tudo para você publicar. O pacote não entra sozinho no Metricool: você abre e monta o rascunho lá.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>O que o kit faz</h3>
+      <ul class="lista sim">
+        <li><div><strong>Põe as imagens na ordem certa</strong><span>numeradas, na sequência dos slides.</span></div></li>
+        <li><div><strong>Limpa a legenda</strong><span>tira os endereços de site do texto da legenda.</span></div></li>
+        <li><div><strong>Diz para onde vai</strong><span>a conta, a rede e que é um rascunho, não um post pronto.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>O que fica com você</h3>
+      <ul class="lista">
+        <li><div><strong>Montar o rascunho no Planner</strong><span>e conferir conta, ordem, legenda e prévia.</span></div></li>
+        <li><div><strong>Agendar</strong><span>a confirmação é sempre sua.</span></div></li>
+        <li><div><strong>Anotar os números</strong><span>o kit não lê as redes; você copia o alcance e o resto.</span></div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> a gráfica entrega o folheto impresso e separado na ordem. Quem leva até a banca e decide a hora de entregar é você.</p>
+  </div>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>2</span>Como saber se o assunto vale um carrossel?</h3>
+  <p class="sub">Você dá cinco notas, de 1 a 5, e escreve por que alguém mandaria aquilo para outra pessoa. O kit só monta com 19 de 25 ou mais e com relevância 3 ou mais.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>As cinco notas</h3>
+      <ul class="lista sim">
+        <li><div><strong>Surpresa</strong><span>tem algo que a pessoa não sabia?</span></div></li>
+        <li><div><strong>Interesse do público</strong><span>o seu público liga para isso?</span></div></li>
+        <li><div><strong>Imagem</strong><span>dá para mostrar, não só dizer?</span></div></li>
+        <li><div><strong>Fonte</strong><span>tem de onde vem o fato?</span></div></li>
+        <li><div><strong>Relevância</strong><span>muda alguma coisa para quem lê?</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>Por que travar antes</h3>
+      <p>Um carrossel leva tempo: texto, imagem, revisão. A trava faz você pensar no assunto antes de gastar esse tempo.</p>
+      <p class="medido">Uma rodada sem assunto aprovado também é um resultado: você não perdeu a tarde com um post fraco.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> o editor do jornal escolhe as pautas na reunião da manhã, antes de mandar o repórter para a rua.</p>
+  </div>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>3</span>E se eu mudar um texto depois de aprovar?</h3>
+  <p class="sub">O pacote não sai. A aprovação vale para os arquivos exatos que você conferiu.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>O que acontece</h3>
+      <p>Na aprovação, o kit guarda uma impressão digital dos arquivos: um código calculado a partir deles. Se um slide muda, o código muda e o kit recusa preparar a entrega.</p>
+    </div>
+    <div class="bloco">
+      <h3>O que fazer</h3>
+      <p>Monte a versão nova em outra pasta, confira e aprove de novo. Leva um minuto e garante que ninguém publica uma versão que não viu.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> contrato assinado não aceita rasura. Mudou uma cláusula, assina de novo.</p>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE INSTALAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de instalar</p>
+  <h2>O que você precisa ter, e o que o kit não promete</h2>
+  <p class="sub"><strong>Só quer ver como fica?</strong> O <a href="#modelo">exemplo</a> abre aqui, sem instalar nada.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Você precisa de</h3>
+      <ul class="lista sim">
+        <li><div><strong>Um computador com Python 3.10 ou mais novo.</strong><span>Python é a linguagem em que o kit foi escrito. Quase sempre já vem no Linux; no Mac e no Windows pode ser preciso instalar, e a sua IA faz isso com o seu sim, junto com o resto que o kit usa.</span></div></li>
+        <li><div><strong>O Claude Code ou o Codex, para o jeito mais fácil.</strong><span>São IAs que mexem em arquivos e rodam programas no seu computador, sempre pedindo licença. Testado em Linux, com Python 3.12, em 09/12/2026.</span></div></li>
+        <li><div><strong>As suas imagens e o seu texto.</strong><span>Fotos, prints, gráficos ou diagramas, e o que você quer dizer em cada slide.</span></div></li>
+        <li><div><strong>Uma conta no Metricool, só para as redes.</strong><span>Com as redes já conectadas. Para PDF e página, não precisa.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>O kit não promete</h3>
+      <ul class="lista">
+        <li><div><strong>Criar as imagens ou o texto.</strong><span>Ele monta o que você traz.</span></div></li>
+        <li><div><strong>Publicar ou agendar sozinho.</strong><span>Ele prepara um rascunho; agendar é com você.</span></div></li>
+        <li><div><strong>Ler os números das redes.</strong><span>Você anota o alcance, os compartilhamentos e os salvamentos.</span></div></li>
+        <li><div><strong>Garantir alcance.</strong><span>Ele ajuda a escolher melhor e a comparar, não controla a rede.</span></div></li>
+        <li><div><strong>Mudar o arranjo do slide.</strong><span>Título no topo, imagem no meio e texto embaixo é fixo, em todos os formatos.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== NA PRÁTICA ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">Na prática</p>
+  <h2>Para começar, cole este pedido na sua IA</h2>
+  <ol class="tres">
+    <li><p>Abra o <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> ou o <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> numa pasta sua, com as imagens que você quer usar.</p></li>
+    <li><p>Cole o pedido. A IA lê o kit, roda o exemplo e pergunta para quem é a sua explicação.</p></li>
+    <li><p>Diga sim ao que fizer sentido. Confira a prévia e a legenda antes de qualquer entrega.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+    </div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/carrossel-insta (o README e o PLAYBOOK). Me explique em linguagem simples o que o kit faz e o que ele não faz. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit numa pasta minha, rode o exemplo do README e me mostre a prévia. Depois me pergunte para quem é a explicação, o que a pessoa deve entender no fim e quais imagens eu já tenho. Me ajude a dar as cinco notas da pauta e monte uma prévia com título no topo, imagem no meio e texto embaixo. Mostre os slides e a legenda e espere a minha aprovação antes de preparar o pacote para o Metricool, o PDF ou a página.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Passe pelo <a href="#modelo">exemplo de 3 slides</a> e baixe o <a href="assets/modelo.pdf">PDF do exemplo</a>.</p></div>
+    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: é um programa pequeno, num arquivo só. Ele está no repositório <a href="https://github.com/inematds/carrossel-insta" target="_blank" rel="noopener">github.com/inematds/carrossel-insta</a>.</p></div>
+    <div class="bloco"><h3>É técnico?</h3><p class="mut">A instalação, os comandos e os testes estão no <a href="https://github.com/inematds/carrossel-insta#instala%C3%A7%C3%A3o-t%C3%A9cnica" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/carrossel-insta/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+  </div>
 </div></div></section>
-<section id="como"><div class="wrap"><h2>Da pauta ao resultado</h2><ol class="flow"><li>Escolha um assunto que valha compartilhar. Dê notas à surpresa, ao interesse do público, à imagem, às fontes e à relevância.</li><li>Monte a sequência, abra a prévia e aprove a versão que conferiu. O kit prepara arquivos para um rascunho no Metricool.</li><li>Confira a peça no Planner antes de agendar. Quando publicar, registre o link e anote os resultados em 24 horas e 7 dias.</li></ol></div></section>
-<section id="comecar"><div class="wrap"><h2>Cole este pedido na sua IA</h2><h3>Antes de usar</h3><p class="intro">O motor roda localmente com Python, a biblioteca Pillow e as fontes DejaVu. Ele usa suas imagens. Agendamento e coleta de resultados são manuais nesta versão. Para usar o Metricool, você precisa de uma conta e das redes já conectadas.</p><div class="prompt narrow"><p id="pedido">Leia https://github.com/inematds/carrossel-insta e rode a demonstração do README. Depois me pergunte para quem é a explicação, o que a pessoa deve entender no fim e quais imagens eu já tenho. Monte uma prévia com título no topo, imagem no meio e texto embaixo. Mostre os slides e a legenda antes de exportar para o Metricool.</p><button type="button" class="btn" data-copy="Pedido copiado">Copiar o pedido</button><span id="copy-status" role="status"></span></div></div></section>
-<section id="recursos"><div class="wrap"><h2>Guia, playbook e kit</h2><div class="cards">
-<article><h3><a href="https://github.com/inematds/carrossel-insta/blob/main/README.md#roadmap">Roadmap</a></h3><p>Veja a ordem para escolher pautas, revisar, distribuir e acompanhar resultados no README.</p></article>
-<article><h3><a href="https://github.com/inematds/carrossel-insta/blob/main/PLAYBOOK.md">Playbook</a></h3><p>Siga o passo a passo de implementação e adapte o roteiro para a sua rotina.</p></article>
-<article><h3><a href="https://github.com/inematds/carrossel-insta">Kit funcional</a></h3><p>Abra o código, o modelo editável e os testes locais.</p></article>
+
+<!-- ========== VÍDEO ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Vídeo</p>
+  <h2>Entenda em vídeo</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="sub em-producao">O vídeo explicativo do Carrossel Insta está em produção. Ele entra aqui assim que for publicado.</p>
+</div></section>
+
+<!-- ========== MEDIDO ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Medido</p>
+  <h2>Conferido nos testes do kit</h2>
+  <div class="numeros">
+    <div class="numero"><b>4 de 4</b><span>testes automáticos passando em 09/12/2026: o exemplo que não pode ser publicado, a imagem fora da pasta, a aprovação por versão com o pacote, e o histórico com as janelas de 24 horas e 7 dias.</span></div>
+    <div class="numero"><b>19 de 25</b><span>é a nota mínima da pauta para o kit montar, com relevância 3 ou mais.</span></div>
+    <div class="numero"><b>2 a 10</b><span>slides por carrossel. Fora disso, o kit avisa e não monta.</span></div>
+    <div class="numero"><b>4:5</b><span>é o formato das imagens: 1080 por 1350 pontos, vertical.</span></div>
+  </div>
+  <p class="sub" style="font-size:.93rem">Fonte: o código e os testes do kit, na pasta <a href="https://github.com/inematds/carrossel-insta/tree/main/tests" target="_blank" rel="noopener">tests</a>. As redes sociais ficam fora desse teste.</p>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Perguntas</p>
+  <h2>Perguntas antes de começar</h2>
+  <div class="faq">
+    <details><summary>Preciso programar?</summary><p>Não. Você cola o pedido na sua IA e ela roda o kit, pedindo licença a cada passo. O que você faz é escrever, escolher as imagens e conferir.</p></details>
+    <details><summary>Custa alguma coisa?</summary><p>O kit é grátis e aberto. A IA trabalha pela sua assinatura do Claude ou do Codex. O Metricool é um serviço à parte, com os planos dele, e só entra se você quiser o rascunho para as redes.</p></details>
+    <details><summary>O kit cria as imagens?</summary><p>Não. Ele usa as imagens que você traz: foto, print, gráfico ou diagrama. Se você usa uma IA de imagem, traga o resultado para a pasta do carrossel.</p></details>
+    <details><summary>Serve só para o Instagram?</summary><p>Não. O mesmo carrossel sai em PDF, para LinkedIn, aula ou mensagem, e numa página para o seu site.</p></details>
+    <details><summary>Posso mudar o desenho do slide?</summary><p>O arranjo é fixo: título no topo, imagem no meio, texto embaixo. Você escolhe o tipo de carrossel (passo a passo, comparação, estudo de caso, lançamento, notícia, checklist, catálogo ou história), e isso entra no resumo dos resultados.</p></details>
+    <details><summary>Meus dados vão para algum lugar?</summary><p>Não. O kit roda no seu computador e guarda o histórico lá. O que sai é o que você mesmo leva para o Metricool ou para o site.</p></details>
+  </div>
 </div></div></section>
-<section id="prova"><div class="wrap"><h2>O que foi conferido</h2><p class="intro">Quatro testes locais cobrem a demonstração, a validação do caminho das imagens, a aprovação por versão, o ZIP do Metricool e o registro de métricas. As redes sociais ficam fora desse ensaio.</p></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>Qual explicação sua ficaria mais fácil de entender em três slides?</h2>
+  <p>O kit Carrossel Insta é grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+  <p class="tresv"><a href="https://github.com/inematds/carrossel-insta/blob/main/README.md#roadmap" target="_blank" rel="noopener">Roadmap</a><a href="https://github.com/inematds/carrossel-insta/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a><a href="https://github.com/inematds/carrossel-insta" target="_blank" rel="noopener">O kit no GitHub</a></p>
+</div></section>
+
 </main>
-<footer><div class="wrap"><p>Qual explicação sua ficaria mais fácil de entender em três slides?</p><a href="https://github.com/inematds/carrossel-insta">Ver o código</a></div></footer>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Carrossel Insta · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/carrossel-insta" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+
 <script>
-const slide = document.querySelector('#slide');
-const images = ['01.png','02.png','03.png'];
-const descriptions = [slide.alt, slide.dataset.two, slide.dataset.three];
-const base = slide.getAttribute('src').slice(0,-6);
-let index = 0;
-function step(delta) {
-  index = (index + delta + images.length) % images.length;
-  slide.src = base + images[index];
-  slide.alt = descriptions[index];
-  document.querySelector('#position').textContent = (index+1) + ' / ' + images.length;
-}
-document.querySelector('#prev').onclick = () => step(-1);
-document.querySelector('#next').onclick = () => step(1);
-const root = document.documentElement;
-try { root.classList.toggle('light',localStorage.getItem('carrossel-theme')==='light'); } catch {}
-document.querySelector('.theme').onclick = () => {
-  const light = root.classList.toggle('light');
-  try { localStorage.setItem('carrossel-theme',light?'light':'dark'); } catch {}
-};
-document.querySelector('[data-copy]').onclick = async (event) => {
-  const pedido = document.querySelector('#pedido');
-  const copied = event.currentTarget.dataset.copy;
-  try {
-    await navigator.clipboard.writeText(pedido.textContent);
-    document.querySelector('#copy-status').textContent = ' ' + copied;
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(pedido);
-    getSelection().removeAllRanges();
-    getSelection().addRange(range);
+/* Textos da interface (traduzir nas versões en/ e es/) */
+var T={temaClaro:'Tema claro',temaEscuro:'Tema escuro',copiado:'Copiado',avisoCopiado:'Pedido copiado.',selecione:'Selecione o texto e copie'};
+(function(){
+  var K='carrossel-insta-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
   }
-};
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+
+  /* exemplo: os 3 slides */
+  var slide=document.getElementById('slide'), imgs=['01.png','02.png','03.png'],
+      alts=[slide.alt, slide.getAttribute('data-two'), slide.getAttribute('data-three')],
+      base=slide.getAttribute('src').slice(0,-6), i=0;
+  function passo(d){ i=(i+d+imgs.length)%imgs.length; slide.src=base+imgs[i]; slide.alt=alts[i];
+    document.getElementById('position').textContent=(i+1)+' / '+imgs.length; }
+  document.getElementById('prev').addEventListener('click',function(){ passo(-1); });
+  document.getElementById('next').addEventListener('click',function(){ passo(1); });
+})();
 </script>
 </body>
 </html>

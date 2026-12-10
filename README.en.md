@@ -1,12 +1,21 @@
 # carrossel-insta
 
-[![Carrossel Insta](guia/assets/banner.jpg)](https://inematds.github.io/carrossel-insta/guia/en/)
+[![Carrossel Insta](guia/assets/banner-en.jpg)](https://inematds.github.io/carrossel-insta/guia/en/)
 
 [Guide](https://inematds.github.io/carrossel-insta/guia/en/) · [English](README.en.md) · [Español](README.es.md) · [Playbook](PLAYBOOK.md)
 
 ## What it is
 
-A standalone engine for structuring, reviewing, and exporting carousels. Each slide has a title at the top, an image in the center, and an explanation below. The same sequence is exported as 4:5 PNGs for social media, a PDF for sharing, and HTML for websites or classes. The engine runs locally with the images you provide. It prepares a draft package that you bring into Metricool's Planner.
+**You want to explain a hard idea and keep readers with you to the end.** Carrossel Insta is a free kit that runs on your computer and helps with four things.
+
+- **The topic.** Give it five scores and the kit tells you whether it's worth turning into slides.
+- **The slides.** Build 2 to 10, each with a title at the top, an image in the middle, and text at the bottom.
+- **The files.** Get the same sequence as images for social media, a PDF, and a page for your website.
+- **The results.** Record your post's numbers after 24 hours and 7 days, then compare them.
+
+You provide the images and text. The kit builds the slides, saves the approved version, and organizes the files. You publish the result.
+
+🎬 Video: in production; it goes into the [guide](https://inematds.github.io/carrossel-insta/guia/en/#video) once published.
 
 ## Technical setup
 

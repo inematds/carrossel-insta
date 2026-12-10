@@ -6,7 +6,16 @@
 
 ## O que é
 
-Motor independente para estruturar, revisar e exportar carrosséis. Cada slide tem título no topo, imagem no centro e explicação abaixo. A mesma sequência sai em PNG 4:5 para redes, PDF para compartilhar e HTML para sites ou aulas. O motor trabalha localmente com as imagens que você fornece. O Metricool recebe um pacote de rascunho que você importa no Planner.
+**Você quer explicar uma ideia difícil sem perder quem lê no meio do caminho.** O Carrossel Insta é um kit gratuito que roda no seu computador e cuida de quatro coisas:
+
+- **a pauta**: você dá cinco notas ao assunto e ele diz se vale montar;
+- **os slides**: de 2 a 10, sempre com título no topo, imagem no meio e texto embaixo;
+- **a entrega**: imagens para as redes, um PDF e uma página para o site, com a mesma sequência;
+- **o resultado**: você anota os números do post em 24 horas e em 7 dias e compara.
+
+As imagens e o texto são seus. O kit monta, guarda a versão aprovada e organiza os arquivos; quem publica é você.
+
+🎬 Vídeo: em produção; entra no [guia](https://inematds.github.io/carrossel-insta/guia/#video) quando for publicado.
 
 ## Instalação técnica
 
