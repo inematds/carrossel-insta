@@ -17,6 +17,14 @@ Las imágenes y el texto son tuyos. El kit arma el carrusel, guarda la versión 
 
 🎬 Video: en producción; entra en la [guía](https://inematds.github.io/carrossel-insta/guia/es/#video) cuando se publique.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y armar las diapositivas no cobra por uso. Si quieres ayuda de la IA, usas la suscripción que ya tienes de Claude Code o de Codex. Para publicar en las redes, necesitas una cuenta en Metricool: consulta el precio en el sitio oficial.
+
+- **🧠 IA:** Propone tres temas con fuentes y puntajes y puede ejecutar los comandos por ti. Consume el límite de tu plan. Puedes hacer esta parte a mano.
+- **⚙️ Programa, sin IA:** Suma los puntajes, arma las diapositivas, el PDF y la página, registra la aprobación, prepara el paquete y guarda los resultados. Funciona en tu computadora, sin gastar IA.
+- **🔌 Servicio externo:** El kit no llama a ninguna API. Metricool lo usas tú, en su sitio, solo para las redes. Consulta el precio en el sitio oficial.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a convertir una idea difícil en un carrusel claro, con tus imágenes y tu texto, listo para las redes, en PDF y para tu sitio. Para eso, recibes lo siguiente:

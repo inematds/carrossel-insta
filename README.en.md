@@ -17,6 +17,14 @@ You provide the images and text. The kit builds the slides, saves the approved v
 
 🎬 Video: in production; it goes into the [guide](https://inematds.github.io/carrossel-insta/guia/en/#video) once published.
 
+## How much it costs
+
+The guide and the kit are free, and building the slides has no usage fees. If you want AI help, you use the Claude Code or Codex subscription you already have. To post on social media, you need a Metricool account: check the price on the official website.
+
+- **🧠 AI:** Suggests three topics with sources and scores and can run the commands for you. Uses your plan's limit. You can do this part by hand.
+- **⚙️ Software, no AI:** Adds up the scores, builds the slides, PDF, and page, records the approval, prepares the package, and saves the results. Runs on your computer without using AI.
+- **🔌 External service:** The kit doesn't call any API. You use Metricool yourself, on its website, only for social media. Check the price on the official website.
+
 ## What’s in the kit
 
 This kit helps you turn a hard idea into a clear carousel with your own images and text, ready to share on social media, as a PDF, or on your website. Here’s what you get:
