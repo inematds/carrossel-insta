@@ -17,6 +17,27 @@ As imagens e o texto são seus. O kit monta, guarda a versão aprovada e organiz
 
 🎬 Vídeo: em produção; entra no [guia](https://inematds.github.io/carrossel-insta/guia/#video) quando for publicado.
 
+## O que vem no kit
+
+Este kit serve para transformar uma ideia difícil em um carrossel claro, com as suas imagens e o seu texto, pronto para redes, PDF e site. Para isso, você recebe:
+
+**O que o programa faz**
+
+- **[Nota da pauta](motor.py)**: soma as cinco notas que você dá ao assunto e diz se vale montar o carrossel.
+- **[Montador de slides](motor.py)**: monta de 2 a 10 slides com título no topo, imagem no meio e texto embaixo, e avisa se o texto não couber.
+- **[Saídas prontas](motor.py)**: gera imagens para as redes, um PDF, uma página para o site e uma prévia com todos os slides juntos.
+- **[Aprovação da versão](motor.py)**: registra quem aprovou e barra o pacote das redes se a peça mudar depois disso.
+- **[Pacote para o Metricool](motor.py)**: junta imagens em ordem e legenda sem links num arquivo compactado, para você abrir e montar o rascunho.
+- **[Histórico de resultados](motor.py)**: guarda o link do post e os números que você anota em 24 horas e 7 dias, e compara por formato e rede.
+
+**O que vem junto**
+
+- **[Roteiro de exemplo](exemplos/roteiro.json)**: mostra como preencher pauta, legenda e slides; você copia e troca pelo seu conteúdo.
+- **[Três figuras de exemplo](exemplos)**: ilustram o roteiro fictício, para você testar a montagem antes de usar as suas imagens.
+- **[Playbook](PLAYBOOK.md)**: explica o caminho da pasta vazia ao primeiro teste e a rotina de medir e melhorar.
+- **[Pedido pronto para a sua IA](PLAYBOOK.md)**: pede três propostas com fontes e notas, e manda construir só a que você aprovar.
+- **[Testes automáticos](tests/test_motor.py)**: conferem se a montagem, a aprovação, o pacote e o histórico funcionam no seu computador.
+
 ## Instalação técnica
 
 Python 3.10+, Pillow e DejaVu Sans/DejaVu Sans Bold no sistema. No Debian ou Ubuntu, as fontes vêm de `fonts-dejavu-core`. Em outros sistemas, instale as fontes DejaVu e confira que Pillow as encontra pelo nome.

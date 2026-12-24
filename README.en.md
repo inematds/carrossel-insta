@@ -17,6 +17,27 @@ You provide the images and text. The kit builds the slides, saves the approved v
 
 🎬 Video: in production; it goes into the [guide](https://inematds.github.io/carrossel-insta/guia/en/#video) once published.
 
+## What’s in the kit
+
+This kit helps you turn a hard idea into a clear carousel with your own images and text, ready to share on social media, as a PDF, or on your website. Here’s what you get:
+
+**What the program does**
+
+- **[Topic scoring](motor.py)**: adds up the five scores you give the topic and tells you whether it's worth turning into slides.
+- **[Slide builder](motor.py)**: builds 2 to 10 slides with a title at the top, an image in the middle, and text at the bottom, and lets you know if the text doesn't fit.
+- **[Ready-to-use files](motor.py)**: creates images for social media, a PDF, a page for your website, and a preview with every slide side by side.
+- **[Version approval](motor.py)**: records who approved the version and blocks creation of the social media draft package if that version changes after approval.
+- **[Metricool draft package](motor.py)**: bundles the images in order and the caption with web addresses removed into a ZIP file you can open to create a draft in Planner.
+- **[Results history](motor.py)**: saves the post link and the numbers you record after 24 hours and again after 7 days, then compares results by format and platform.
+
+**What's included**
+
+- **[Sample outline](exemplos/roteiro.json)**: shows how to lay out the topic, caption, and slides so you can copy the outline and fill it in with your own content.
+- **[Three sample images](exemplos)**: illustrate the sample outline so you can test the slide builder before using your own images.
+- **[Playbook (in Portuguese)](PLAYBOOK.md)**: walks you through your first test starting from an empty folder and shows you how to measure results and improve future posts.
+- **[Ready-to-use prompt for your AI assistant (in Portuguese)](PLAYBOOK.md)**: asks for three carousel ideas with sources and scores, and tells your AI assistant to build only the one you approve.
+- **[Automated tests](tests/test_motor.py)**: check that the slide builder, version approval, draft package, and results history work on your computer.
+
 ## Technical setup
 
 Install Python 3.10+, Pillow, and the DejaVu Sans and DejaVu Sans Bold fonts. On Debian or Ubuntu, the `fonts-dejavu-core` package provides the fonts. On other systems, install the DejaVu fonts and check that Pillow can find them by name.

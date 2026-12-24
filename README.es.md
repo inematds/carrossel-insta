@@ -17,6 +17,27 @@ Las imágenes y el texto son tuyos. El kit arma el carrusel, guarda la versión 
 
 🎬 Video: en producción; entra en la [guía](https://inematds.github.io/carrossel-insta/guia/es/#video) cuando se publique.
 
+## Qué incluye el kit
+
+Este kit te ayuda a convertir una idea difícil en un carrusel claro, con tus imágenes y tu texto, listo para las redes, en PDF y para tu sitio. Para eso, recibes lo siguiente:
+
+**Qué hace el programa**
+
+- **[Puntaje del tema](motor.py)**: suma los cinco puntajes que le das al tema y te dice si vale la pena armar el carrusel.
+- **[Armado de diapositivas](motor.py)**: arma de 2 a 10 diapositivas con título arriba, imagen en el centro y texto abajo, y te avisa si el texto no cabe.
+- **[Archivos de entrega](motor.py)**: genera imágenes para las redes, un PDF, una página para tu sitio y una vista previa con todas las diapositivas juntas.
+- **[Aprobación de la versión](motor.py)**: registra quién aprobó la versión e impide preparar el paquete para las redes si el carrusel cambia después de la aprobación.
+- **[Paquete para Metricool](motor.py)**: reúne las imágenes en orden y el texto de la publicación sin enlaces en un archivo comprimido que puedes abrir para armar el borrador.
+- **[Historial de resultados](motor.py)**: guarda el enlace de la publicación y las cifras que anotas a las 24 horas y a los 7 días, y las compara por formato y por red.
+
+**Qué incluye el kit**
+
+- **[Guion de ejemplo](exemplos/roteiro.json)**: te muestra cómo completar el tema, el texto de la publicación y las diapositivas para que copies el ejemplo y lo adaptes con tu propio contenido.
+- **[Tres imágenes de ejemplo](exemplos)**: ilustran el guion ficticio para que pruebes el armado del carrusel antes de usar tus propias imágenes.
+- **[Playbook (en portugués)](PLAYBOOK.md)**: te guía desde una carpeta vacía hasta la primera prueba y te explica cómo medir los resultados y mejorar.
+- **[Instrucciones listas para tu IA (en portugués)](PLAYBOOK.md)**: le pide a tu IA tres propuestas con fuentes y puntajes, y le indica que arme el carrusel solo con la propuesta que apruebes.
+- **[Pruebas automáticas](tests/test_motor.py)**: comprueban que el armado, la aprobación, el paquete y el historial funcionen en tu computadora.
+
 ## Instalación técnica
 
 Instala Python 3.10 o superior, Pillow y las fuentes DejaVu Sans y DejaVu Sans Bold. En Debian o Ubuntu, las fuentes vienen en el paquete `fonts-dejavu-core`. En otros sistemas, instala las fuentes DejaVu y verifica que Pillow pueda encontrarlas por nombre.
